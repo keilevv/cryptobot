@@ -1,10 +1,10 @@
 import pandas as pd
-from config import EMA_PERIOD, RSI_PERIOD, RSI_OVERSOLD, TAKE_PROFIT_PCT, STOP_LOSS_PCT
+from config import EMA_PERIOD, RSI_PERIOD, RSI_OVERSOLD, TAKE_PROFIT_PCT, STOP_LOSS_PCT, VOLATILITY_PERIOD
 from indicators import add_indicators
 
 def analyze_data(df: pd.DataFrame) -> pd.DataFrame:
     """Prepares the DataFrame with necessary indicators."""
-    return add_indicators(df, ema_period=EMA_PERIOD, rsi_period=RSI_PERIOD)
+    return add_indicators(df, ema_period=EMA_PERIOD, rsi_period=RSI_PERIOD, volatility_period=VOLATILITY_PERIOD)
 
 def check_buy_signal(df: pd.DataFrame, has_position: bool) -> bool:
     """

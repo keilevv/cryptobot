@@ -9,11 +9,12 @@ API_KEY = os.getenv("API_KEY", "")
 API_SECRET = os.getenv("API_SECRET", "")
 
 # Strategy Configuration
-SYMBOL = "ETHUSDT"
+SYMBOLS = ["DOGEUSDT", "BTCUSDT", "ETHUSDT", "SOLUSDT", "XRPUSDT"]
 TIMEFRAME = "1m"
 EMA_PERIOD = 20
 RSI_PERIOD = 14
 RSI_OVERSOLD = 35
+VOLATILITY_PERIOD = 14
 
 # Trade execution parameters
 TAKE_PROFIT_PCT = 0.006  # +0.6%

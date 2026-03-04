@@ -23,7 +23,7 @@ The bot is strictly divided into specialized modules to enforce separation of co
 
 ## Strategy Logic Explained
 
-The bot operates on a **1-minute timeframe** by default, using two primary technical indicators to identify low-risk mean-reversion opportunities during short-term uptrends.
+The bot operates on a **1-minute timeframe** by default, tracking a predefined basket of assets. It continuously calculates the **Normalized Average True Range (ATR)** of every symbol to rank them dynamically by volatility. It then evaluates two primary technical indicators to identify low-risk mean-reversion opportunities, checking the most volatile pairs first.
 
 The two indicators are:
 
@@ -38,7 +38,7 @@ Before checking any buy triggers, the bot establishes the overarching market dir
 
 If the asset satisfies the upward trend rule, the bot then looks for a temporary dip or pullback in the price. It does this by checking the RSI(14).
 
-The bot enters a position only when _all_ the following are true:
+Because the bot monitors multiple symbols simultaneously, it searches for entries in **descending order of volatility**. The bot enters a position on the first symbol where _all_ the following are true:
 
 1. There is **no currently open position** (strictly no averaging down or pyramiding).
 2. The current close price is strictly **above** the EMA(20).
