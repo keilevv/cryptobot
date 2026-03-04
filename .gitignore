@@ -1,0 +1,6 @@
+__pycache__
+trades.log
+.env
+.venv
+*.pyc
+*env
